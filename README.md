@@ -2,10 +2,12 @@
 
 <!-- mcp-name: io.github.RohitParmar-17/india-toolkit -->
 
-Exact India calculators and validators for AI assistants. LLMs are unreliable at arithmetic;
-these tools compute with exact decimals so the answers can be trusted.
+**An MCP server for Indian tax and money calculations: GST, income tax (old vs new regime), EMI,
+SIP, FD, PPF, amount in words, and PAN / GSTIN / IFSC / PIN validation.** Works with Claude Desktop,
+Claude Code and any MCP client.
 
-No login, no API keys, no stored data. Every tool is read-only and stateless.
+AI models often get tax and loan arithmetic wrong. These tools compute with exact decimals, so
+the answers can be trusted. No login, no API keys, no stored data. Every tool is read-only.
 
 | Tool | What it does |
 | --- | --- |
@@ -27,19 +29,38 @@ No login, no API keys, no stored data. Every tool is read-only and stateless.
 
 ## Install
 
-Requires [uv](https://docs.astral.sh/uv/). No API keys needed.
+### Claude Desktop (no coding needed)
 
-Claude Desktop (`claude_desktop_config.json`):
+1. Install **uv**, a small free tool that runs the server for you (one time):
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   - Mac / Linux (Terminal): `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
-```json
-{ "mcpServers": { "india-toolkit": { "command": "uvx", "args": ["india-toolkit-mcp"] } } }
-```
+   Then close and reopen the terminal.
+2. In Claude Desktop open **Settings → Developer → Edit Config**, and add this
+   (if `"mcpServers"` already exists, add only the `"india-toolkit"` entry inside it):
 
-Claude Code:
+   ```json
+   {
+     "mcpServers": {
+       "india-toolkit": { "command": "uvx", "args": ["india-toolkit-mcp"] }
+     }
+   }
+   ```
+3. Save, then fully quit and reopen Claude Desktop.
+4. Ask something like: *"Compare my tax under old and new regime for a ₹18 lakh salary."*
+   Allow the tool when Claude asks.
+
+### Claude Code
 
 ```bash
 claude mcp add india-toolkit -- uvx india-toolkit-mcp
 ```
+
+### Other MCP clients
+
+Use the command `uvx` with the argument `india-toolkit-mcp`. The package is on
+[PyPI](https://pypi.org/project/india-toolkit-mcp/) and in the official MCP Registry as
+`io.github.RohitParmar-17/india-toolkit`.
 
 ## Run as a hosted server
 
